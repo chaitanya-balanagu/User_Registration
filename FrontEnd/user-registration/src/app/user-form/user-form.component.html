@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h2>
+
+  <form (ngSubmit)="saveUser()">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" class="form-control" id="name" 
+        [(ngModel)]="user.name" name="name" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="address" class="form-label">Address</label>
+      <input type="text" class="form-control" id="address" 
+        [(ngModel)]="user.address" name="address" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" 
+        [(ngModel)]="user.email" name="email" required />
+    </div>
+
+    <button type="submit" class="btn btn-success me-2">
+      {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+    <button type="button" class="btn btn-secondary" 
+      (click)="cancel()">Cancel</button>
+  </form>
+
+  <div *ngIf="message" class="alert alert-info mt-3">{{ message }}</div>
+</div>
